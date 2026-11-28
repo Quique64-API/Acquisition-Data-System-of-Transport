@@ -1,0 +1,18 @@
+[Unit]
+Description=DAIKIN Pi 5 CSI camera - MediaMTX v1.21.3
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=daikin
+Group=daikin
+WorkingDirectory=/home/daikin/daikin-camera
+Environment=TZ=UTC
+ExecStart=/home/daikin/daikin-camera/mediamtx /home/daikin/daikin-camera/mediamtx.yml
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

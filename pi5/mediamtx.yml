@@ -1,0 +1,27 @@
+# DAIKIN Pi 5 camera configuration - reconstructed from November 2026 deployment
+# MediaMTX v1.21.3 (ARM64), Pi 5 Camera, single rpiCamera path.
+# Note: no retention limit. Monitor storage; power off via OS shutdown.
+logLevel: info
+rtsp: true
+rtspAddress: :8554
+hls: true
+hlsAddress: :8888
+hlsVariant: lowLatency
+webrtc: true
+webrtcAddress: :8889
+
+paths:
+  daikin_cam:
+    source: rpiCamera
+    rpiCameraCamID: 0
+    rpiCameraWidth: 1280
+    rpiCameraHeight: 720
+    rpiCameraFPS: 20
+    rpiCameraCodec: softwareH264
+    rpiCameraBitrate: 4000000
+    record: true
+    recordPath: /home/daikin/daikin-camera/recordings/%path/%Y-%m-%d_%H-%M-%S-%f
+    recordFormat: fmp4
+    recordPartDuration: 1s
+    recordSegmentDuration: 5m
+    recordDeleteAfter: 0s
